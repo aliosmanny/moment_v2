@@ -1,0 +1,37 @@
+// android/build.gradle
+
+buildscript {
+    // Kullanmak istediğiniz Kotlin Gradle Plugin sürümü:
+    ext.kotlin_version = '1.9.0'
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Android Gradle Plugin sürümünüzü projenize göre güncelleyin:
+        classpath 'com.android.tools.build:gradle:8.0.2'
+        // Kotlin Gradle Plugin:
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Google Services (Firebase) plugin:
+        classpath 'com.google.gms:google-services:4.4.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Custom build directories (opsiyonel):
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

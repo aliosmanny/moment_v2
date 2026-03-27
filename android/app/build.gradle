@@ -1,0 +1,48 @@
+// android/app/build.gradle
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'   // Kotlin plugin DSL
+    id 'com.google.gms.google-services' // Firebase plugin
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
+android {
+    namespace "com.example.moment"
+    compileSdkVersion 34 // veya flutter.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.example.moment"
+        minSdkVersion 21
+        targetSdkVersion 34 // veya flutter.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
+        // metadata uyumu için ekle (gerekirse):
+        freeCompilerArgs += ["-Xskip-metadata-version-check"]
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    // Firebase BOM ile sürüm yönetimi:
+    implementation platform('com.google.firebase:firebase-bom:32.2.2')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+}
+
+flutter {
+    source '../..'
+}
